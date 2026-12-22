@@ -1,0 +1,43 @@
+# Research log — common configurations
+
+## Question and status (2026-12-21)
+
+Paul Erdős asks whether $h(n)\to\infty$ on printed p. 33 of [Some Old and New Problems in Combinatorial Geometry (1988)](https://users.renyi.hu/~p_erdos/1988-32.pdf#page=2). Check the paragraph starting “Let $x_1,\ldots,x_n$ be a set of distinct points”. The definition quantifies over **every pair** of minimizers of the number of positive distances. There is no general position requirement on the two similar subsets. We also consider the stronger noncollinear version suggested by the next sentence about triangles.
+
+This is NOT [problem 91](https://www.erdosproblems.com/91) ([daily site](https://erdosproblemaday.com/problem/91)), which asks for $h(n)<n$ eventually. The two inequalities are compatible. We do not claim nonuniqueness. The catalog search started with [teorth/erdosproblems](https://github.com/teorth/erdosproblems) and the [daily board](https://erdosproblemaday.com/board); the original paper, not a reformulation of the numbered problem, is the source of this further question. The [1986 precursor](https://users.renyi.hu/~p_erdos/1986-09.pdf#page=4), the catalog discussions, recent work on few distances and targeted searches have not so far turned up an explicit answer to this limit question. This is not proof of priority.
+
+## Approach and obstacles
+
+* Reject an earlier candidate on pinned distances in general position: a stronger result was [already public](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/erdos-general-position-pinned-distances). The related variant restricting circles only at centres in the set still lacks control of repeated perpendicular bisectors. Neither is claimed here.
+* Many equal distances do not immediately control translations. Regular polygons have distance energy of order $n^3$ but only order $n^2$ additive energy. This is an obstruction to a naive inference, not a counterexample to our hypotheses. Having many collinear points alone is also insufficient: two finite real sets can have disjoint sets of ordered triple ratios.
+* Use the disc, not the usual square, to meet the **coefficient one** hypothesis of [Price v1](https://hexagonmath.org/2612.03581v1), Propositions 8.1 and 18.1. [Landau–Ramanujan constant](https://arxiv.org/abs/2409.03428v3), pp. 1–2. Do not infer structure from the final lower bound for distinct distances. Price is a recent AI-generated, unrefereed preprint; these inputs are not presumed independently certified here.
+* [Sanders, Theorem 1.1](https://arxiv.org/abs/1011.0107v2) gives a long progression in a difference of sumsets, **not** in the point set. Average simultaneously over the common index and the independent offsets to get identical index sets in the original configurations. Different steps are allowed because the transformations are similarities. A common subset of integers need not contain a long consecutive interval.
+* For stronger variants, separate the roles of [Goel v4](https://doi.org/10.5281/zenodo.25452177) and [Amit v3](https://hexagonmath.org/2612.04304v3). Both are recent preprints. Their arithmetic conclusions are not needed for the basic deduction from Price. The sharp planar rigidity result is explicitly conditional in Amit.
+
+## Progress, 2026-12-22
+
+* Main note §§1–4 written. The same proof accommodates up to $(\log n)^{1-\epsilon}$ sets. A separate linear-size, noncollinear corollary in §5 uses the further results of Amit and Goel.
+* `python3 -I check.py` (Python 3.13.18): 804 scenarios, 183,933 pairs including repeats, maximum simultaneous fibre 63 in a three-direction example, 13 triangular-lattice examples, and 6 pairs of square vs triangular grids of sides 2 through 7. These do not prove an asymptotic assertion.
+* Alternative: [Hasegawa, Appendix A](https://github.com/KuhakuLabs/erdos-661/blob/main/paper/erdos661.tex) needs small joint support of length and a projected difference with thin fibres, and curve restrictions. The distance bound by itself is not the stated hypothesis. No alternate proof obtained this way.
+* The six presentation issues in the [independent AI audit of the algebraicity argument](https://github.com/alonamit1729/planar-distance-sets/blob/main/arithmetic-rigidity/paper/price-algebraicity.tex#L2321-L2360) received targeted checks. No counterexample located in those passages. The first attempt at a broader parallel audit was interrupted by a quota limit; no inference is drawn from that run.
+* [Companion note](FIELDS.md): a bare height estimate loses powers of log. After freezing all but one coordinate on a dense rational flat, the primitive integral direction is small. Congruences then reduce to ordinary divisibility in one integer parameter. This replaces Step 1 of the sieve in [G, §5.5], yielding an order-of-magnitude classification using the core and height theorems of [G].
+
+## Adversarial checks, 2026-12-22
+
+* Two independent AI readers reviewed the main deduction and priority/scope. The disc coefficient, the rank and logarithmic losses for growing families, injectivity on each fibre, and the extra noncollinear implication survived these checks. A reviewer noted that Goel 4.10(1) alone gives a quick polynomial alternative; this is now explicit in §5, with no priority claimed for the structural results. No explicit earlier answer to this particular limit question was found; the stronger recent structure theorems make it a short consequence. We cannot establish absolute novelty.
+* Two other independent AI readers checked the field extension against Goel v4. Both flagged the need to distinguish the **least scalar denominator** from a possibly larger ideal norm. The distinction is now made at the start of §2, not at the end of the argument. We clarified the choice of truncation and sieve parameters, the variance bound and attribution of the block sieve and affine-span step. The denominator clarification and parameter order were rechecked. No open objection to the deductions conditional on their cited inputs.
+* These checks are not human peer review. In particular, [Amit v3, §8](https://hexagonmath.org/pdf/2612.04304v3) notes that AI readers could not close all gaps in Price. We have not verified the entire chain from first principles.
+
+## Checks on Price v1
+
+After the interruption, eight separate AI readings covered §§2–3, 4–5, 6–7, 8, 9–10, 11–13, 14–16 and 17–18. Each treated upstream statements as inputs and concentrated on possible errors in its own segment. No reader identified a remaining gap invalidating 8.1 or 18.1. This is a targeted check, not a formal verification or a claim about all of Price's paper. Relevant qualifications for a human reader:
+
+* §§3–4: record the conditional measures as part of the joint weak limit; weak convergence of the unmarked laws would not give convergence of conditional laws. In (4.6)–(4.7) fix the conditioning data before comparing the smoothing kernels.
+* §§5–7: the geometric incidence bound for an arbitrary grid is not the extraction bound. Before trimming, use (5.5) and the large-mass singleton estimate only. After trimming the label count is at most $100L^{C_0}\exp(L^{0.03})$, compatible with the $K_0$ cutoff. In §7.4 the extra internal-match condition is local to the test; use populations of whole old cells in (7.6).
+* §8: witnesses separating different spectral pairs need not be simultaneous; the invariant planes are common. In the near-real case it is the actual lower entry of the block, not its aspect ratio alone, that is bounded. The label cost in §8.7 is paid once across nested grids.
+* §§9–13: the multiplicity cap in (9.2) is local to one cell of motions; the strip scale uses $S\le\sqrt n$. The simultaneous depth estimate chooses one failed depth vector per rectangle, not a union over depths. In §11.4 read target digits at source depths.
+* §§14–18: in §15.2 fixed powers of $S$ are $R^{o(1)}$ on the counterexample sequence with the exponent threshold tending to infinity. In §17.2 the needed multipliers are fixed **residues**, not fixed local units. In §18.1 use the source witness on both segments, allowing both target orders. In §18.2 covering every place also covers its conjugate; finite orders determine an ideal, not the element. The common archimedean bins then leave only $\exp(O(d^2))$ unit ratios.
+
+## Next check
+
+Invite external scrutiny of the two precisely stated geometric inputs and their application. The site requires a numbered problem: the relevant page is #91, but any message there must explicitly distinguish the 1988 limit question and must **not** be labelled as settling #91.
