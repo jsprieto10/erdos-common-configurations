@@ -65,7 +65,7 @@ X^\delta\lt q=N\mathfrak p\le n^\eta,\qquad \mathfrak p\nmid q_0,
 choose **one** of its two primes in $K$, the same one for every pin. Write $I_{\mathfrak p}$ for the indicator that two independent uniform pins $z,z'\in Z$ have equal residue at this chosen prime. They are integral there. We prove the analogue of [G, (17)]:
 
 ```math
-\mathbb E\exp\left(2\sum_{\mathfrak p} I_{\mathfrak p}/q\right)=1+o(1).\tag{1}
+\mathbb E\exp\left(2\sum_{\mathfrak p} I_{\mathfrak p}/q\right)=1+o(1).\qquad\text{(1)}
 ```
 
 Primes with residue degree over $\mathbb Q$ at least two contribute $o(1)$ uniformly, by convergence of the sum of their reciprocal norms and the growing cutoff. For $q=p$ a rational prime dividing $N_{K/\mathbb Q}w$, their total contribution is $O_C(X^{-\delta}\log X)=o(1)$. For the others, equality of residues implies $`p\mid t_z-t_{z'}`$. There are at most $d$ primes above any $p$.
